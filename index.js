@@ -49,7 +49,8 @@ app.get('/', (req, res) => {
 
 app.post('/update', async (req, res) => {
     let website = req.body.url;
-    
+    console.log(req.body);
+
     await update(website);
 })
 

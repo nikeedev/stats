@@ -33,14 +33,31 @@
             <th>Website</th>
             <th>Visits</th>
         </tr>
-        <tr>
-            <td>nikee.dev</td>
-            <td>1</td>
-        </tr>
     </table>
 
     <script type="module">
-        
+        async function getStats() {
+            /** @type {Array} */
+            const result = await fetch('http://localhost:3003/stats')
+            .then(res => res.json());
+
+            console.log(result);
+
+            let table = document.querySelector('table')
+
+            result.forEach(elem => {
+                let tr = document.createElement('tr');
+
+                tr.innerHTML = `
+                    <td>${elem.url}</td>
+                    <td>${elem.count}</td>
+                `
+
+                table.appendChild(tr);
+            });
+        }
+
+        getStats()
     </script>
 </body>
 </html>

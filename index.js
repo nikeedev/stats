@@ -44,7 +44,7 @@ app.use(cors());
 
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'))
+    res.sendFile(path.join(__dirname, 'index.html'));
 })
 
 app.post('/update', async (req, res) => {
@@ -55,6 +55,15 @@ app.post('/update', async (req, res) => {
 
 app.get('/script', async (req, res) => {
     res.sendFile(path.join(__dirname, 'update.js'));
+})
+
+app.get('/stats', async (req, res) => {
+    const result = await sql`
+    select url, count
+    from websites;
+    `;
+
+    res.send(result);
 })
 
 app.listen(port, () => {

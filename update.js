@@ -1,4 +1,4 @@
-if (sessionStorage.getItem("stated") === undefined) sessionStorage.setItem("stated", false);
+if (sessionStorage.getItem("stated") == undefined) sessionStorage.setItem("stated", false);
 
 const url = window.location.href;
 console.log(url);

@@ -1,6 +1,7 @@
 // db.js
 import postgres from 'postgres'
-import 'dotenv/config'
+
+process.loadEnvFile();
 
 // 
 const sql = postgres({

@@ -1,9 +1,12 @@
-if (sessionStorage.getItem("stated") == undefined) sessionStorage.setItem("stated", false);
+if (sessionStorage.getItem("stated") == undefined) sessionStorage.setItem("stated", "false");
 
 const url = window.location.href;
-console.log(url);
 
-if (sessionStorage.getItem("stated") == false) {
+// console.log(sessionStorage);
+
+if (sessionStorage.getItem("stated") == "false") {
+    console.log("running the command");
+
     const http = await fetch("https://stats.nikee.dev/update", {
         method: 'POST',
         headers: {
@@ -14,7 +17,7 @@ if (sessionStorage.getItem("stated") == false) {
         }),
     });
 
-    sessionStorage.setItem("stated", true);
+    sessionStorage.setItem("stated", "true");
     console.log(http.status);
 }
 

@@ -1,13 +1,12 @@
 const url = window.location.href;
-console
+console.log(url);
 
 // console.log(sessionStorage);
 
-if (!sessionStorage.getItem('visited') && !sessionStorage.getItem('href') === url) {
+if (!sessionStorage.getItem('visited')) {
     // console.log("running the command");
-    
+
     sessionStorage.setItem('visited', 'true');
-    sessionStorage.setItem('href', url);
 
     const http = await fetch("https://stats.nikee.dev/update", {
         method: 'POST',
@@ -18,7 +17,5 @@ if (!sessionStorage.getItem('visited') && !sessionStorage.getItem('href') === ur
             url: url,
         }),
     });
-
-    console.log(http.status);
 }
 

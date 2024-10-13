@@ -8,15 +8,14 @@ const port = 3003
 const __dirname = import.meta.dirname
 
 async function update(url) {
-    const result = await sql`select * from websites
-    where url = ${url}`;
+    const result = await sql`select * from websites where url = ${url}`;
 
     const statsExist = result.length > 0;
 
     if (!statsExist) {
-        await addNewWebsite(url);
-
         console.log(`creating stats for ${url} and setting it to one`);
+        
+        await addNewWebsite(url);
     } else {
         console.log(`stats exist for ${url}, incrementing count`);
         

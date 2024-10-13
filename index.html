@@ -38,7 +38,7 @@
     <script type="module">
         async function getStats() {
             /** @type {Array} */
-            const result = await fetch('http://localhost:3003/stats')
+            const result = await fetch('https://stats.nikee.dev/stats')
             .then(res => res.json());
 
             console.log(result);

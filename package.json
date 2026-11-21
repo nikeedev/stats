@@ -1,17 +1,17 @@
 {
   "name": "stats",
   "version": "1.0.0",
-  "type": "module",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "start": "nodemon index.js"
+    "start": "node index.js"
   },
   "author": "nikeedev",
   "license": "MIT",
   "description": "",
   "dependencies": {
-    "cors": "^2.8.5",
-    "postgres": "^3.4.4"
+    "better-sqlite3": "^12.5.0",
+    "cors": "^2.8.5"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
